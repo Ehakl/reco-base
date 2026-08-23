@@ -1,0 +1,83 @@
+# ============================
+# Python
+# ============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================
+# Virtual Environments
+# ============================
+venv/
+.venv/
+env/
+
+# ============================
+# Environment Variables
+# ============================
+.env
+.env.local
+.env.production
+
+# ============================
+# Node.js / Extension
+# ============================
+node_modules/
+extension/dist/
+extension/.vite/
+*.tsbuildinfo
+
+# ============================
+# FAISS / ML Artifacts
+# ============================
+*.faiss
+*.index
+*.pkl
+*.npy
+*.npz
+models/
+!backend/app/services/
+
+# ============================
+# Redis
+# ============================
+dump.rdb
+
+# ============================
+# Docker
+# ============================
+docker/data/
+
+# ============================
+# IDE / OS
+# ============================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================
+# Logs
+# ============================
+*.log
+logs/
+
+# ============================
+# Data (generated)
+# ============================
+data/*.json
+data/*.jsonl
+data/*.csv
+!data/README.md
