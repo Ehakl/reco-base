@@ -10,7 +10,7 @@ export function extractFromOpenGraph() {
     'product': 'product',
     'product.item': 'product',
     'article': 'article',
-    'video.other': 'videoobject'
+    'video.other': 'video'
   };
 
   const rawType = getMeta('og:type');
@@ -19,7 +19,7 @@ export function extractFromOpenGraph() {
     title: getMeta('og:title'),
     description: getMeta('og:description'),
     image_url: resolveUrl(getMeta('og:image')),
-    page_type: typeMap[rawType] || null,
+    page_type: Object.hasOwn(typeMap, rawType) ? typeMap[rawType] : null,
     price: getMeta('product:price:amount') || getMeta('og:price:amount'),
     currency: getMeta('product:price:currency') || getMeta('og:price:currency'),
     category: null // OG doesn't typically have category

@@ -17,7 +17,7 @@ export function extractFromHeuristics() {
   // Description: largest text block
   const article = document.querySelector('article, main');
   if (article) {
-    result.description = cleanText(article.innerText).substring(0, 500);
+    result.description = cleanText(article.innerText)?.substring(0, 500);
   }
 
   // Price (very basic heuristic)
@@ -25,7 +25,7 @@ export function extractFromHeuristics() {
   const matches = document.body.innerText.match(priceRegex);
   if (matches) {
     result.currency = extractCurrency(matches[1]) || matches[1];
-    result.price = parseFloat(matches[2].replace(',', ''));
+    result.price = matches[2];
   }
 
   // Image: largest image
